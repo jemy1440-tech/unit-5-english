@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What's This? What's That?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- WELCOME SCREEN -->
+  <main class="welcome-screen" id="welcomeScreen">
+    <div class="top-decoration">★ ✦ ★</div>
+    <p class="unit-label">UNIT 5</p>
+    <h1>What's This?<br>What's That?</h1>
+    <p class="subtitle">Let's Learn English Together!</p>
+    <div class="welcome-illustration">🐻 🍎 🐟</div>
+
+    <div class="welcome-card">
+      <h2>Ready to Learn?</h2>
+      <p>Listen, Learn, Play and Have Fun!</p>
+      <button id="startButton">LET'S START! ➜</button>
+      <button id="welcomePagesButton">📚 OPEN PAGE MENU</button>
+    </div>
+
+    <p class="footer-note">LEARN • PLAY • SHINE</p>
+  </main>
+
+
+  <!-- NEW: DIRECT PAGE MENU -->
+  <main class="activities-screen" id="pageMenuScreen" hidden>
+    <header class="activities-header">
+      <span>UNIT 5</span>
+      <span>PAGE MENU</span>
+    </header>
+
+    <div class="activities-heading">
+      <h1>Choose Your Page!</h1>
+      <p>Go directly to any book activity.</p>
+    </div>
+
+    <section class="activities-menu">
+
+      <button class="activity-card" id="menuLessonButton">
+        <span class="activity-icon">📖</span>
+        <strong>UNIT 5 LESSON</strong>
+        <span>Listen and Say</span>
+        <small>10 New Words</small>
+      </button>
+
+      <button class="activity-card" id="menuPhonicsButton">
+        <span class="activity-icon">🔤</span>
+        <strong>PHONICS</strong>
+        <span>Listen and Say</span>
+        <small>Page 42</small>
+      </button>
+
+      <button class="activity-card" id="menuCountButton">
+        <span class="activity-icon">🔎</span>
+        <strong>FUN TIME</strong>
+        <span>Find and Count</span>
+        <small>Page 43</small>
+      </button>
+
+      <button class="activity-card" id="menuMatchButton">
+        <span class="activity-icon">🧩</span>
+        <strong>MATCH</strong>
+        <span>Listen and Practice</span>
+        <small>Page 101</small>
+      </button>
+
+      <button class="activity-card" id="menuMissingButton">
+        <span class="activity-icon">✏️</span>
+        <strong>COMPLETE THE WORD</strong>
+        <span>Listen and Practice</span>
+        <small>Page 102</small>
+      </button>
+
+    </section>
+
+    <button class="back-home-button" id="pageMenuHomeButton">
+      ← BACK TO HOME
+    </button>
+  </main>
+
+
+  <!-- LESSON SCREEN -->
+  <main class="lesson-screen" id="lessonScreen" hidden>
+    <header class="lesson-header">
+      <span>UNIT 5</span>
+      <span id="wordCounter">1 / 10</span>
+    </header>
+
+    <div class="lesson-heading">
+      <h1>Listen and Say</h1>
+      <p>Look at the picture and say the word!</p>
+    </div>
+
+    <section class="word-card">
+      <img class="word-picture" id="wordPicture"
+           src="images/IMG_4057.png" alt="Fish">
+      <h2 id="wordName">FISH</h2>
+      <button id="listenButton">🔊 LISTEN</button>
+      <p id="soundHint">Tap to hear the word</p>
+    </section>
+
+    <div class="lesson-navigation">
+      <button id="previousButton" disabled>← Previous</button>
+      <button id="nextButton">Next →</button>
+    </div>
+
+    <div class="lesson-progress">
+      <div id="lessonProgress"></div>
+    </div>
+
+    <button class="back-to-activities" id="lessonPagesButton">
+      📚 PAGES MENU
+    </button>
+  </main>
+
+
+  <!-- COMPLETION SCREEN -->
+  <main class="completion-screen" id="completionScreen" hidden>
+    <div class="completion-decoration">🏆 ⭐ 🎉</div>
+    <h1>Amazing!</h1>
+    <h2>You Completed Unit 5!</h2>
+    <p>You learned all 10 words!</p>
+
+    <div class="completion-score">
+      <span>10 / 10</span>
+      <p>Words Completed</p>
+    </div>
+
+    <div class="completion-buttons">
+      <button id="restartButton">🔄 RESTART LESSON</button>
+      <button id="startQuizButton">🎯 START QUIZ</button>
+    </div>
+
+    <button class="back-to-activities" id="completionPagesButton">
+      📚 PAGES MENU
+    </button>
+
+    <p class="footer-note">LEARN • PLAY • SHINE</p>
+  </main>
+
+
+  <!-- QUIZ SCREEN -->
+  <main class="quiz-screen" id="quizScreen" hidden>
+    <header class="quiz-header">
+      <span>UNIT 5 QUIZ</span>
+      <span id="quizCounter">1 / 10</span>
+    </header>
+
+    <div class="quiz-heading">
+      <h1>Let's Play!</h1>
+      <p>Choose the correct word.</p>
+    </div>
+
+    <div class="quiz-score">
+      ⭐ Score: <span id="quizScore">0</span>
+    </div>
+
+    <section class="quiz-card">
+      <img id="quizPicture" class="quiz-picture"
+           src="images/IMG_4057.png" alt="Question picture">
+      <h2>What is this?</h2>
+
+      <div class="quiz-options" id="quizOptions">
+        <button class="quiz-option" data-answer="FISH">FISH</button>
+        <button class="quiz-option" data-answer="APPLE">APPLE</button>
+        <button class="quiz-option" data-answer="BEAR">BEAR</button>
+      </div>
+
+      <p id="quizFeedback" aria-live="polite"></p>
+      <button id="quizNextButton" hidden>NEXT QUESTION →</button>
+    </section>
+
+    <button class="back-to-activities" id="quizPagesButton">
+      📚 PAGES MENU
+    </button>
+  </main>
+
+
+  <!-- QUIZ RESULT SCREEN -->
+  <main class="result-screen" id="resultScreen" hidden>
+    <div class="result-decoration">🌟 🏆 🌟</div>
+    <h1>Well Done!</h1>
+    <h2>You Finished the Quiz!</h2>
+
+    <div class="result-score">
+      <span id="finalScore">0 / 10</span>
+      <p>Your Score</p>
+    </div>
+
+    <p id="resultMessage"></p>
+    <button id="retryQuizButton">🔄 TRY AGAIN</button>
+    <button id="homeButton">🏠 BACK TO HOME</button>
+    <button id="continueActivitiesButton">📚 CONTINUE TO ACTIVITIES</button>
+    <button class="back-to-activities" id="resultPagesButton">
+      📚 PAGES MENU
+    </button>
+  </main>
+
+
+  <!-- ACTIVITIES MENU -->
+  <main class="activities-screen" id="activitiesScreen" hidden>
+    <header class="activities-header">
+      <span>UNIT 5</span>
+      <span>BOOK ACTIVITIES</span>
+    </header>
+
+    <div class="activities-heading">
+      <h1>Let's Practice!</h1>
+      <p>Choose an activity and have fun learning!</p>
+    </div>
+
+    <section class="activities-menu">
+      <button class="activity-card" id="openPhonicsButton">
+        <span class="activity-icon">🔤</span>
+        <strong>PHONICS</strong>
+        <span>Listen and Say</span>
+        <small>Page 42</small>
+      </button>
+
+      <button class="activity-card" id="openCountButton">
+        <span class="activity-icon">🔎</span>
+        <strong>FUN TIME</strong>
+        <span>Find and Count</span>
+        <small>Page 43</small>
+      </button>
+
+      <button class="activity-card" id="openMatchButton">
+        <span class="activity-icon">🧩</span>
+        <strong>MATCH</strong>
+        <span>Listen and Practice</span>
+        <small>Page 101</small>
+      </button>
+
+      <button class="activity-card" id="openMissingButton">
+        <span class="activity-icon">✏️</span>
+        <strong>COMPLETE THE WORD</strong>
+        <span>Listen and Practice</span>
+        <small>Page 102</small>
+      </button>
+    </section>
+
+    <button class="back-home-button" id="activitiesBackButton">
+      ← BACK TO HOME
+    </button>
+
+    <button class="back-to-activities" id="activitiesPagesButton">
+      📚 PAGES MENU
+    </button>
+  </main>
+
+
+  <!-- PAGE 42: PHONICS -->
+  <main class="book-activity-screen" id="phonicsScreen" hidden>
+    <header class="activity-page-header">
+      <span>UNIT 5 • PHONICS</span>
+      <span>PAGE 42</span>
+    </header>
+
+    <div class="activity-page-heading">
+      <h1>Listen and Say</h1>
+      <p>Look, listen and complete the missing letter.</p>
+    </div>
+
+    <section class="phonics-instructions">
+      <p>🔊 Listen to the word.</p>
+      <p>Choose the first letter to complete it.</p>
+    </section>
+
+    <div id="phonicsQuestions" class="phonics-questions"></div>
+    <div class="activity-feedback" id="phonicsFeedback" aria-live="polite"></div>
+
+    <div class="activity-controls">
+      <button id="checkPhonicsButton">CHECK ANSWERS</button>
+      <button id="phonicsRetryButton">TRY AGAIN</button>
+    </div>
+
+    <button class="back-to-activities" id="phonicsBackButton">← BACK TO ACTIVITIES</button>
+    <button class="back-to-activities" id="phonicsPagesButton">📚 PAGES MENU</button>
+  </main>
+
+
+  <!-- PAGE 43: FIND AND COUNT -->
+  <main class="book-activity-screen" id="countScreen" hidden>
+    <header class="activity-page-header">
+      <span>UNIT 5 • FUN TIME</span>
+      <span>PAGE 43</span>
+    </header>
+
+    <div class="activity-page-heading">
+      <h1>Find and Count!</h1>
+      <p>Find the letters in the box and count them.</p>
+    </div>
+
+    <section class="letter-count-section">
+      <div class="letter-count-instructions">
+        <p>Look carefully at all the letters.</p>
+        <p>How many times can you find each letter?</p>
+      </div>
+
+      <div class="letter-count-grid" id="letterCountGrid"></div>
+      <div class="letter-board-title">FIND THE LETTERS!</div>
+      <div class="letter-board" id="letterBoard">
+        A B C D E F G H I J
+        G A H B C I D E F J
+        E F A G H B I C J D
+        B C D E A F G H I J
+      </div>
+
+      <div class="activity-feedback" id="countFeedback" aria-live="polite"></div>
+      <button id="checkCountButton">CHECK MY ANSWERS</button>
+    </section>
+
+    <section class="letter-sounds-section">
+      <h2>Letter Sounds A–J</h2>
+      <p>Tap each letter to hear its sound.</p>
+
+      <div class="letter-sounds" id="letterSounds">
+        <button data-letter="A">A</button>
+        <button data-letter="B">B</button>
+        <button data-letter="C">C</button>
+        <button data-letter="D">D</button>
+        <button data-letter="E">E</button>
+        <button data-letter="F">F</button>
+        <button data-letter="G">G</button>
+        <button data-letter="H">H</button>
+        <button data-letter="I">I</button>
+        <button data-letter="J">J</button>
+      </div>
+    </section>
+
+    <section class="letter-writing-section">
+      <h2>Write the Letters A to J</h2>
+      <p>Practice writing the letters with your finger.</p>
+      <canvas class="writing-canvas" id="lettersCanvas" width="600" height="180"></canvas>
+      <button class="clear-canvas" id="clearLettersCanvas">CLEAR</button>
+    </section>
+
+    <button class="back-to-activities" id="countBackButton">← BACK TO ACTIVITIES</button>
+    <button class="back-to-activities" id="countPagesButton">📚 PAGES MENU</button>
+  </main>
+
+
+  <!-- PAGE 101: MATCH -->
+  <main class="book-activity-screen" id="matchScreen" hidden>
+    <header class="activity-page-header">
+      <span>UNIT 5 • GOAL 40</span>
+      <span>PAGE 101</span>
+    </header>
+
+    <div class="activity-page-heading">
+      <h1>Listen and Practice</h1>
+      <p>Match each word with the correct picture.</p>
+    </div>
+
+    <section class="matching-section">
+      <div class="matching-instructions">
+        <p>Look at the pictures and choose the correct word.</p>
+      </div>
+
+      <div class="matching-questions" id="matchingQuestions"></div>
+      <div class="activity-feedback" id="matchFeedback" aria-live="polite"></div>
+      <button id="checkMatchButton">CHECK MATCHING</button>
+    </section>
+
+    <section class="letter-writing-section">
+      <h2>Trace and Write: O o</h2>
+      <p>Trace the letter, then write it by yourself.</p>
+      <div class="trace-letter-display">O o</div>
+      <canvas class="writing-canvas" id="letterOCanvas" width="600" height="180"></canvas>
+      <button class="clear-canvas" id="clearOCanvas">CLEAR</button>
+    </section>
+
+    <button class="back-to-activities" id="matchBackButton">← BACK TO ACTIVITIES</button>
+    <button class="back-to-activities" id="matchPagesButton">📚 PAGES MENU</button>
+  </main>
+
+
+  <!-- PAGE 102: COMPLETE THE WORD -->
+  <main class="book-activity-screen" id="missingScreen" hidden>
+    <header class="activity-page-header">
+      <span>UNIT 5 • GOAL 40</span>
+      <span>PAGE 102</span>
+    </header>
+
+    <div class="activity-page-heading">
+      <h1>Listen and Practice</h1>
+      <p>Choose the missing first letter.</p>
+    </div>
+
+    <section class="missing-letter-section">
+      <div class="missing-instructions">
+        <p>Look at the picture.</p>
+        <p>Listen to the word and choose its first letter.</p>
+      </div>
+
+      <div class="missing-questions" id="missingQuestions"></div>
+      <div class="activity-feedback" id="missingFeedback" aria-live="polite"></div>
+      <button id="checkMissingButton">CHECK ANSWERS</button>
+    </section>
+
+    <section class="letter-writing-section">
+      <h2>Trace and Write: P p</h2>
+      <p>Trace the letter, then write it by yourself.</p>
+      <div class="trace-letter-display">P p</div>
+      <canvas class="writing-canvas" id="letterPCanvas" width="600" height="180"></canvas>
+      <button class="clear-canvas" id="clearPCanvas">CLEAR</button>
+    </section>
+
+    <button class="back-to-activities" id="missingBackButton">← BACK TO ACTIVITIES</button>
+    <button class="back-to-activities" id="missingPagesButton">📚 PAGES MENU</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
